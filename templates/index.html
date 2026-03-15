@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"/>
+<title>PlaceAI — Smart Campus Placement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="logo">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="logo-text">PlaceAI</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#hero" class="nl active">Dashboard</a></li>
+      <li><a href="#ai-analysis" class="nl">AI Analysis</a></li>
+      <li><a href="#students" class="nl">Students</a></li>
+      <li><a href="#companies" class="nl">Companies</a></li>
+      <li><a href="#add-student" class="nl">Add Student</a></li>
+      <li><a href="#analytics" class="nl">Insights</a></li>
+    </ul>
+    <div class="nav-right">
+      <!-- shows when NOT logged in -->
+      <div id="nav-guest">
+        <button class="btn-sign" onclick="openLogin()">Sign In</button>
+        <button class="btn-demo" onclick="runAI()">⚡ Live Demo</button>
+      </div>
+      <!-- shows when logged in -->
+      <div id="nav-user" style="display:none;align-items:center;gap:10px;">
+        <div class="user-pill" id="user-pill">👤 Admin</div>
+        <button class="btn-sign" onclick="openEmailPanel()">📧 Email</button>
+        <button class="btn-sign" onclick="logout()">Sign Out</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero" class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-pill"><span class="pill-dot"></span>AI-POWERED · CAMPUS PLACEMENT AUTOMATION</div>
+      <h1 class="hero-h1">Find the <span class="blue">Best<br>Students</span><br>for Every<br>Company<br>Automatically</h1>
+      <p class="hero-sub">PlaceAI analyses every student's academic performance, technical skills, soft skills, and department metrics to rank and match them perfectly.</p>
+      <div class="hero-actions">
+        <button class="btn-main" onclick="scrollTo('add-student')">Get Started Free →</button>
+        <button class="btn-sec" onclick="showTop()">View Live Rankings</button>
+      </div>
+      <div class="hero-kpi">
+        <div class="kpi"><span class="kpi-n" id="kpi-s">0</span><span class="kpi-l">Students</span></div>
+        <div class="kpi-div"></div>
+        <div class="kpi"><span class="kpi-n" id="kpi-p">0</span><span class="kpi-l">Placed</span></div>
+        <div class="kpi-div"></div>
+        <div class="kpi"><span class="kpi-n" id="kpi-a">—</span><span class="kpi-l">Avg AI Score</span></div>
+        <div class="kpi-div"></div>
+        <div class="kpi"><span class="kpi-n" id="kpi-c">0</span><span class="kpi-l">Companies</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="chip-confidence">
+        <div class="chip-lbl">AI CONFIDENCE</div>
+        <div class="chip-pct" id="chip-pct">97<span>%</span></div>
+        <div class="chip-bar"><div class="chip-fill" id="chip-fill" style="width:97%"></div></div>
+      </div>
+      <div class="rank-card" id="rank-card">
+        <div class="rank-header">
+          <div class="rank-dots"><span class="rd r"></span><span class="rd y"></span><span class="rd g"></span></div>
+          <div class="rank-title">AI Ranking Engine · Live</div>
+          <div class="rank-live"><span class="live-dot"></span>LIVE</div>
+        </div>
+        <div class="rank-company" id="rank-company">TOP CANDIDATES — RUN AI MATCH</div>
+        <div class="rank-list" id="rank-list"><div class="rank-empty">Click "Live Demo" to see rankings →</div></div>
+      </div>
+      <div class="chip-dept">
+        <div class="cd-lbl">DEPT. AVERAGE CGPA</div>
+        <div class="cd-val" id="chip-cgpa">—</div>
+        <div class="cd-sub" id="chip-dept-name">Add students to see</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BELT -->
+<div class="stats-belt">
+  <div class="belt-inner">
+    <div class="bs"><span class="bs-n">12+</span><span class="bs-l">AI Parameters</span></div>
+    <div class="bs-sep"></div>
+    <div class="bs"><span class="bs-n">8</span><span class="bs-l">Departments</span></div>
+    <div class="bs-sep"></div>
+    <div class="bs"><span class="bs-n">Real-time</span><span class="bs-l">Score Updates</span></div>
+    <div class="bs-sep"></div>
+    <div class="bs"><span class="bs-n">Smart</span><span class="bs-l">Company Matching</span></div>
+    <div class="bs-sep"></div>
+    <div class="bs"><span class="bs-n">Email</span><span class="bs-l">Notifications</span></div>
+  </div>
+</div>
+
+<!-- AI ANALYSIS -->
+<section id="ai-analysis" class="section light-bg">
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <div class="tag-pill blue-pill">🤖 AI ENGINE</div>
+        <h2 class="sec-h">Smarter Placement Decisions with AI</h2>
+        <p class="sec-p">Our AI evaluates 12+ parameters per student and produces a composite score that predicts placement success better than manual shortlisting.</p>
+        <div class="score-factors">
+          <div class="sf"><div class="sf-bar" style="width:30%"></div><div class="sf-lbl">CGPA Weight</div><div class="sf-pct">30%</div></div>
+          <div class="sf"><div class="sf-bar" style="width:25%"></div><div class="sf-lbl">Internships + Projects</div><div class="sf-pct">25%</div></div>
+          <div class="sf"><div class="sf-bar" style="width:20%"></div><div class="sf-lbl">Communication</div><div class="sf-pct">20%</div></div>
+          <div class="sf"><div class="sf-bar" style="width:15%"></div><div class="sf-lbl">Certifications</div><div class="sf-pct">15%</div></div>
+          <div class="sf"><div class="sf-bar" style="width:10%"></div><div class="sf-lbl">Skill Match</div><div class="sf-pct">10%</div></div>
+        </div>
+      </div>
+      <div class="feat-grid-2">
+        <div class="f2"><div class="f2i">🎯</div><div class="f2t">Skill Matching</div><div class="f2d">Maps student tech stack exactly to company requirements</div></div>
+        <div class="f2"><div class="f2i">📊</div><div class="f2t">Dept Analytics</div><div class="f2d">Visual CGPA and skill breakdown by department</div></div>
+        <div class="f2"><div class="f2i">🏆</div><div class="f2t">Auto Ranking</div><div class="f2d">Students ranked automatically with no manual work</div></div>
+        <div class="f2"><div class="f2i">📧</div><div class="f2t">Email Alerts</div><div class="f2d">Automatic shortlist emails sent to students</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADD STUDENT -->
+<section id="add-student" class="section white-bg">
+  <div class="wrap">
+    <div class="tag-pill blue-pill">REGISTER STUDENT</div>
+    <h2 class="sec-h">Add a New Student</h2>
+    <p class="sec-p">Fill in the details. The AI engine computes the placement score instantly.</p>
+    <div class="form-card">
+      <div class="tab-row">
+        <button class="tb active" id="tb-p" onclick="tab('p')">👤 Personal</button>
+        <button class="tb" id="tb-a" onclick="tab('a')">📚 Academic</button>
+        <button class="tb" id="tb-s" onclick="tab('s')">💻 Skills</button>
+      </div>
+      <!-- Personal -->
+      <div class="tp active" id="tp-p">
+        <div class="fg2">
+          <div class="fi"><label>Full Name <em>*</em></label><input id="f-name" type="text" placeholder="e.g. Priya Sharma"/></div>
+          <div class="fi"><label>Roll Number <em>*</em></label><input id="f-roll" type="text" placeholder="e.g. 21CS001"/></div>
+          <div class="fi"><label>Email Address</label><input id="f-email" type="email" placeholder="student@college.edu"/></div>
+          <div class="fi"><label>Phone</label><input id="f-phone" type="tel" placeholder="+91 9876543210"/></div>
+          <div class="fi"><label>College</label><input id="f-college" type="text" placeholder="e.g. Anna University"/></div>
+          <div class="fi"><label>Batch Year</label>
+            <select id="f-batch"><option value="">Select</option><option>2024</option><option>2025</option><option>2026</option><option>2027</option></select>
+          </div>
+        </div>
+        <div class="tnav end"><button class="btn-main sm" onclick="tab('a')">Next →</button></div>
+      </div>
+      <!-- Academic -->
+      <div class="tp" id="tp-a">
+        <div class="fg2">
+          <div class="fi"><label>Department <em>*</em></label>
+            <select id="f-dept"><option value="">Select Department</option><option>Computer Science</option><option>Information Technology</option><option>Electronics &amp; Communication</option><option>Electrical Engineering</option><option>Mechanical Engineering</option><option>Civil Engineering</option><option>Chemical Engineering</option><option>Data Science</option></select>
+          </div>
+          <div class="fi"><label>CGPA (out of 10) <em>*</em></label><input id="f-cgpa" type="number" placeholder="e.g. 8.7" min="0" max="10" step="0.01"/></div>
+          <div class="fi"><label>10th Percentage</label><input id="f-tenth" type="number" placeholder="92" min="0" max="100" value="0"/></div>
+          <div class="fi"><label>12th Percentage</label><input id="f-twelfth" type="number" placeholder="88" min="0" max="100" value="0"/></div>
+          <div class="fi"><label>Backlogs</label><input id="f-backlogs" type="number" placeholder="0" min="0" value="0"/></div>
+          <div class="fi"><label>Internships</label><input id="f-internships" type="number" placeholder="0" min="0" value="0"/></div>
+          <div class="fi"><label>Certifications</label><input id="f-certs" type="number" placeholder="0" min="0" value="0"/></div>
+          <div class="fi"><label>Projects</label><input id="f-projects" type="number" placeholder="0" min="0" value="0"/></div>
+          <div class="fi full"><label>Achievements</label><textarea id="f-achieve" placeholder="Hackathons, competitions, publications…"></textarea></div>
+        </div>
+        <div class="tnav"><button class="btn-sec sm" onclick="tab('p')">← Back</button><button class="btn-main sm" onclick="tab('s')">Next →</button></div>
+      </div>
+      <!-- Skills -->
+      <div class="tp" id="tp-s">
+        <div class="fg2">
+          <div class="fi full"><label>Technical Skills — click to select</label>
+            <div class="sk-box" id="sk-student">
+              <span class="sk" onclick="this.classList.toggle('on')">Python</span><span class="sk" onclick="this.classList.toggle('on')">Java</span><span class="sk" onclick="this.classList.toggle('on')">C++</span><span class="sk" onclick="this.classList.toggle('on')">JavaScript</span><span class="sk" onclick="this.classList.toggle('on')">React</span><span class="sk" onclick="this.classList.toggle('on')">Node.js</span><span class="sk" onclick="this.classList.toggle('on')">SQL</span><span class="sk" onclick="this.classList.toggle('on')">Machine Learning</span><span class="sk" onclick="this.classList.toggle('on')">Deep Learning</span><span class="sk" onclick="this.classList.toggle('on')">Data Analysis</span><span class="sk" onclick="this.classList.toggle('on')">AWS</span><span class="sk" onclick="this.classList.toggle('on')">Docker</span><span class="sk" onclick="this.classList.toggle('on')">Kubernetes</span><span class="sk" onclick="this.classList.toggle('on')">Git</span><span class="sk" onclick="this.classList.toggle('on')">Flutter</span><span class="sk" onclick="this.classList.toggle('on')">TensorFlow</span><span class="sk" onclick="this.classList.toggle('on')">Django</span><span class="sk" onclick="this.classList.toggle('on')">Spring Boot</span><span class="sk" onclick="this.classList.toggle('on')">MongoDB</span><span class="sk" onclick="this.classList.toggle('on')">Linux</span>
+            </div>
+          </div>
+          <div class="fi"><label>Communication</label><select id="f-comm"><option value="3">Average (3)</option><option value="5">Excellent (5)</option><option value="4">Good (4)</option><option value="2">Below Average (2)</option></select></div>
+          <div class="fi"><label>Problem Solving</label><select id="f-ps"><option value="3">Average (3)</option><option value="5">Expert (5)</option><option value="4">Good (4)</option><option value="2">Basic (2)</option></select></div>
+          <div class="fi"><label>Placement Status</label><select id="f-status"><option value="eligible">Eligible</option><option value="placed">Placed</option><option value="not_eligible">Not Eligible</option></select></div>
+          <div class="fi"><label>Preferred Role</label><select id="f-role"><option value="">Select Role</option><option>Software Developer</option><option>Data Scientist</option><option>ML Engineer</option><option>Frontend Developer</option><option>Backend Developer</option><option>Full Stack Developer</option><option>DevOps Engineer</option><option>System Engineer</option><option>Business Analyst</option></select></div>
+        </div>
+        <div class="tnav"><button class="btn-sec sm" onclick="tab('a')">← Back</button><button class="btn-main" id="reg-btn" onclick="registerStudent()">🚀 Register &amp; Compute AI Score</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENTS TABLE -->
+<section id="students" class="section light-bg">
+  <div class="wrap">
+    <div class="tag-pill blue-pill">STUDENT DATABASE</div>
+    <h2 class="sec-h">All Registered Students</h2>
+    <p class="sec-p">AI-ranked, filterable, fully manageable student records.</p>
+    <div class="filter-row">
+      <select id="fl-dept" onchange="loadStudents()"><option value="">All Departments</option><option>Computer Science</option><option>Information Technology</option><option>Electronics &amp; Communication</option><option>Electrical Engineering</option><option>Mechanical Engineering</option><option>Data Science</option></select>
+      <select id="fl-status" onchange="loadStudents()"><option value="">All Status</option><option value="eligible">Eligible</option><option value="placed">Placed</option><option value="not_eligible">Not Eligible</option></select>
+      <select id="fl-batch" onchange="loadStudents()"><option value="">All Batches</option><option>2024</option><option>2025</option><option>2026</option><option>2027</option></select>
+      <input id="fl-search" type="text" class="search-inp" placeholder="🔍 Search name, roll, skills…" oninput="loadStudents()"/>
+      <button class="btn-main sm" onclick="loadStudents()">↻ Refresh</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Student</th><th>Roll No</th><th>Dept</th><th>CGPA</th><th>Skills</th><th>AI Score</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="tbl-body"><tr><td colspan="9" class="tbl-load"><span class="spin"></span> Loading students…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYTICS -->
+<section id="analytics" class="section white-bg">
+  <div class="wrap">
+    <div class="tag-pill blue-pill">INSIGHTS</div>
+    <h2 class="sec-h">Placement Insights</h2>
+    <p class="sec-p">Department performance and skill distribution across your campus.</p>
+    <div class="analytics-row">
+      <div class="a-card"><div class="a-title">📊 Department AI Score</div><div id="dept-chart"><div class="empty-msg">Add students to see analytics.</div></div></div>
+      <div class="a-card"><div class="a-title">🛠 Top Skills on Campus</div><div id="skill-chart"><div class="empty-msg">Add students to see skill data.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANIES -->
+<section id="companies" class="section light-bg">
+  <div class="wrap">
+    <div class="tag-pill blue-pill">COMPANY PORTAL</div>
+    <h2 class="sec-h">Add Company &amp; AI-Match Students</h2>
+    <p class="sec-p">Register a company and get the best-fit students ranked automatically.</p>
+    <div class="form-card" style="margin-bottom:32px;">
+      <div class="fg2">
+        <div class="fi"><label>Company Name <em>*</em></label><input id="c-name" type="text" placeholder="e.g. TCS, Google, Infosys"/></div>
+        <div class="fi"><label>Industry</label><select id="c-ind"><option value="">Select</option><option>Technology</option><option>Finance</option><option>Consulting</option><option>E-commerce</option><option>Healthcare</option></select></div>
+        <div class="fi"><label>Job Role <em>*</em></label><input id="c-role" type="text" placeholder="e.g. Software Engineer"/></div>
+        <div class="fi"><label>CTC (LPA)</label><input id="c-ctc" type="number" placeholder="e.g. 12" min="0"/></div>
+        <div class="fi"><label>Min CGPA Required</label><input id="c-cgpa" type="number" placeholder="6.0" min="0" max="10" step="0.1" value="6.0"/></div>
+        <div class="fi"><label>Eligible Department</label><select id="c-dept"><option value="">All Departments</option><option>Computer Science</option><option>Information Technology</option><option>Data Science</option><option>Electronics &amp; Communication</option></select></div>
+        <div class="fi full"><label>Required Skills — click to select</label>
+          <div class="sk-box" id="sk-co">
+            <span class="sk" onclick="this.classList.toggle('on')">Python</span><span class="sk" onclick="this.classList.toggle('on')">Java</span><span class="sk" onclick="this.classList.toggle('on')">JavaScript</span><span class="sk" onclick="this.classList.toggle('on')">React</span><span class="sk" onclick="this.classList.toggle('on')">SQL</span><span class="sk" onclick="this.classList.toggle('on')">Machine Learning</span><span class="sk" onclick="this.classList.toggle('on')">AWS</span><span class="sk" onclick="this.classList.toggle('on')">Docker</span><span class="sk" onclick="this.classList.toggle('on')">Node.js</span><span class="sk" onclick="this.classList.toggle('on')">C++</span><span class="sk" onclick="this.classList.toggle('on')">Data Analysis</span><span class="sk" onclick="this.classList.toggle('on')">Deep Learning</span>
+          </div>
+        </div>
+      </div>
+      <div class="tnav">
+        <button class="btn-main" onclick="addCompany()">➕ Register Company</button>
+        <button class="btn-sec" onclick="findMatch()">🤖 AI-Match Best Students</button>
+      </div>
+    </div>
+    <div class="sub-h">🏢 Registered Companies</div>
+    <div id="co-list"><div class="empty-msg">No companies registered yet.</div></div>
+    <div id="match-wrap" style="display:none;margin-top:36px;">
+      <div class="sub-h" style="display:flex;align-items:center;gap:14px;">
+        🎯 Best Student Matches
+        <button class="btn-sec sm" onclick="sendShortlistEmails()" id="email-shortlist-btn">📧 Email Shortlist</button>
+      </div>
+      <div class="match-grid" id="match-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOP STUDENTS -->
+<section id="top-sec" class="section white-bg" style="display:none;">
+  <div class="wrap">
+    <div class="tag-pill blue-pill">AI RANKINGS</div>
+    <h2 class="sec-h">Top Ranked Students</h2>
+    <p class="sec-p">Ranked by AI composite score across all departments.</p>
+    <div class="top-grid" id="top-grid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot-inner">
+    <div>
+      <div class="logo" style="margin-bottom:12px;">
+        <div class="logo-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="logo-text" style="color:#fff;">PlaceAI</span>
+      </div>
+      <p style="font-size:13px;color:#6b7280;line-height:1.7;max-width:260px;">Smart campus placement automation. Database persists permanently between runs.</p>
+    </div>
+    <div>
+      <div class="fh">Platform</div>
+      <ul class="fl"><li><a href="#hero">Dashboard</a></li><li><a href="#students">Students</a></li><li><a href="#analytics">Insights</a></li><li><a href="#ai-analysis">AI Engine</a></li></ul>
+    </div>
+    <div>
+      <div class="fh">Features</div>
+      <ul class="fl"><li><a href="#add-student">Add Student</a></li><li><a href="#companies">Companies</a></li><li><a href="#top-sec">Rankings</a></li><li><a href="#" onclick="openEmailPanel()">📧 Email</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>© 2025 PlaceAI — Campus Placement Intelligence · DB: placement.db (permanent)</p>
+    <p>Default login: admin / admin</p>
+  </div>
+</footer>
+
+<!-- ══ LOGIN MODAL ══ -->
+<div id="login-modal" class="modal-overlay" onclick="if(event.target===this)closeLogin()">
+  <div class="modal-box" style="max-width:420px;">
+    <button class="modal-x" onclick="closeLogin()">✕</button>
+    <div style="text-align:center;margin-bottom:24px;">
+      <div class="logo-icon" style="margin:0 auto 12px;width:48px;height:48px;border-radius:14px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 style="font-family:'Barlow',sans-serif;font-size:22px;font-weight:800;margin-bottom:4px;">Sign in to PlaceAI</h2>
+      <p style="font-size:13px;color:#6b7280;">Campus Placement Intelligence Platform</p>
+    </div>
+    <div class="fg2" style="grid-template-columns:1fr;">
+      <div class="fi"><label>Username</label><input id="l-user" type="text" placeholder="admin" autocomplete="username"/></div>
+      <div class="fi"><label>Password</label><input id="l-pass" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+    </div>
+    <div id="login-error" style="color:#ef4444;font-size:13px;margin-top:8px;display:none;padding:8px 12px;background:#fef2f2;border-radius:8px;"></div>
+    <button class="btn-main" style="width:100%;margin-top:16px;justify-content:center;" id="login-btn" onclick="doLogin()">Sign In →</button>
+    <div style="margin-top:14px;padding:14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;font-size:13px;color:#166534;">
+      <b>🔑 Default Login Credentials</b><br><br>
+      <span style="font-family:monospace;background:#dcfce7;padding:2px 6px;border-radius:4px;">admin</span> &nbsp;/&nbsp; <span style="font-family:monospace;background:#dcfce7;padding:2px 6px;border-radius:4px;">admin</span><br>
+      <span style="font-size:11px;color:#4b5563;margin-top:6px;display:block;">Click the credentials above to auto-fill</span>
+    </div>
+    <button class="btn-sec" style="width:100%;margin-top:10px;justify-content:center;font-size:13px;" onclick="quickFill()">🔑 Auto-fill admin credentials</button>
+  </div>
+</div>
+
+<!-- ══ EMAIL PANEL MODAL ══ -->
+<div id="email-modal" class="modal-overlay" onclick="if(event.target===this)closeEmailPanel()">
+  <div class="modal-box" style="max-width:640px;">
+    <button class="modal-x" onclick="closeEmailPanel()">✕</button>
+    <h2 style="font-family:'Barlow',sans-serif;font-size:20px;font-weight:800;margin-bottom:20px;">📧 Email Center</h2>
+    <!-- Email tabs -->
+    <div class="tab-row" style="margin-bottom:20px;">
+      <button class="tb active" id="etb-1" onclick="emailTab(1)">⚙ Settings</button>
+      <button class="tb" id="etb-2" onclick="emailTab(2)">📤 Send Custom</button>
+      <button class="tb" id="etb-3" onclick="emailTab(3)">📋 Logs</button>
+    </div>
+
+    <!-- Settings tab -->
+    <div class="etp active" id="etp-1">
+      <div class="fg2">
+        <div class="fi"><label>SMTP Host</label><input id="e-host" type="text" placeholder="smtp.gmail.com"/></div>
+        <div class="fi"><label>SMTP Port</label><input id="e-port" type="number" placeholder="587" value="587"/></div>
+        <div class="fi full"><label>Email Address (Gmail / SMTP user)</label><input id="e-user" type="email" placeholder="yourname@gmail.com"/></div>
+        <div class="fi full"><label>App Password <span style="font-size:11px;color:#6b7280;">(Gmail: use App Password, not your main password)</span></label><input id="e-pass" type="password" placeholder="16-character app password"/></div>
+        <div class="fi"><label>From Name</label><input id="e-fname" type="text" placeholder="PlaceAI" value="PlaceAI"/></div>
+        <div class="fi"><label>Test Email (to verify)</label><input id="e-test" type="email" placeholder="test@example.com"/></div>
+      </div>
+      <div style="margin-top:16px;padding:12px;background:#eff6ff;border-radius:10px;font-size:12px;color:#1d4ed8;">
+        <b>How to get Gmail App Password:</b> Google Account → Security → 2-Step Verification → App passwords → Generate for "Mail"
+      </div>
+      <div class="tnav" style="margin-top:16px;">
+        <button class="btn-main sm" onclick="saveEmailSettings()">💾 Save Settings</button>
+        <button class="btn-sec sm" onclick="testEmail()">🧪 Send Test Email</button>
+      </div>
+    </div>
+
+    <!-- Send Custom tab -->
+    <div class="etp" id="etp-2">
+      <div class="fg2" style="grid-template-columns:1fr;">
+        <div class="fi"><label>Recipients</label>
+          <select id="e-recipients" onchange="updateRecipients()">
+            <option value="all">All students with email</option>
+            <option value="eligible">Eligible students only</option>
+            <option value="placed">Placed students only</option>
+            <option value="custom">Custom email addresses</option>
+          </select>
+        </div>
+        <div class="fi" id="custom-emails-wrap" style="display:none;">
+          <label>Email Addresses (comma separated)</label>
+          <input id="e-custom" type="text" placeholder="a@mail.com, b@mail.com"/>
+        </div>
+        <div class="fi"><label>Subject <em>*</em></label><input id="e-subject" type="text" placeholder="Important: Placement Update"/></div>
+        <div class="fi"><label>Message <em>*</em></label><textarea id="e-message" style="min-height:120px;" placeholder="Type your message here…"></textarea></div>
+      </div>
+      <div class="tnav" style="margin-top:16px;">
+        <button class="btn-main" onclick="sendCustomEmail()">📤 Send Email</button>
+        <div id="email-preview-count" style="font-size:13px;color:#6b7280;align-self:center;"></div>
+      </div>
+    </div>
+
+    <!-- Logs tab -->
+    <div class="etp" id="etp-3">
+      <div id="email-logs-list"><div class="empty-msg">Loading logs…</div></div>
+      <button class="btn-sec sm" onclick="loadEmailLogs()" style="margin-top:12px;">↻ Refresh Logs</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STUDENT DETAIL MODAL ══ -->
+<div id="student-modal" class="modal-overlay" onclick="if(event.target===this)closeStudentModal()">
+  <div class="modal-box">
+    <button class="modal-x" onclick="closeStudentModal()">✕</button>
+    <div id="student-modal-body"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ════════════════ SCRIPTS ════════════════ -->
+<script>
+var currentUser = null;
+var matchedStudentIds = [];
+
+function scrollTo(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+function gv(id){ var el=document.getElementById(id); return el?el.value:''; }
+function gi(id){ return parseInt(gv(id))||0; }
+function gf(id){ return parseFloat(gv(id))||0; }
+function getOn(boxId){
+  return Array.from(document.querySelectorAll('#'+boxId+' .sk.on')).map(function(e){ return e.textContent.trim(); });
+}
+var COLORS=['#2563eb','#f97316','#8b5cf6','#0ea5e9','#10b981','#ef4444','#d97706','#0891b2'];
+function ini(n){ return ((n||'').trim().split(' ').map(function(p){ return p[0]||''; }).join('').toUpperCase().slice(0,2))||'??'; }
+
+function toast(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=(type==='ok'?'✅ ':type==='err'?'❌ ':'ℹ️ ')+msg;
+  t.className='show '+(type||'');
+  clearTimeout(t._t); t._t=setTimeout(function(){ t.className=''; },4500);
+}
+
+/* ── TABS ── */
+function tab(n){
+  ['p','a','s'].forEach(function(x){
+    document.getElementById('tp-'+x).classList.toggle('active',x===n);
+    document.getElementById('tb-'+x).classList.toggle('active',x===n);
+  });
+}
+function emailTab(n){
+  [1,2,3].forEach(function(x){
+    document.getElementById('etp-'+x).classList.toggle('active',x===n);
+    document.getElementById('etb-'+x).classList.toggle('active',x===n);
+  });
+  if(n===3) loadEmailLogs();
+  if(n===1) loadEmailSettings();
+  if(n===2) updateRecipientCount();
+}
+
+/* ══════════════════
+   AUTH
+══════════════════ */
+function openLogin(){
+  document.getElementById('login-modal').classList.add('open');
+  setTimeout(function(){ document.getElementById('l-user').focus(); },100);
+}
+function closeLogin(){ document.getElementById('login-modal').classList.remove('open'); }
+
+function doLogin(){
+  var username=gv('l-user').trim(), password=gv('l-pass').trim();
+  if(!username||!password){ showLoginError('Enter username and password'); return; }
+  var btn=document.getElementById('login-btn');
+  btn.textContent='Signing in…'; btn.disabled=true;
+  fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:username,password:password})})
+  .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+  .then(function(r){
+    if(r.ok){
+      currentUser=r.d.user;
+      document.getElementById('nav-guest').style.display='none';
+      document.getElementById('nav-user').style.display='flex';
+      document.getElementById('user-pill').textContent='👤 '+currentUser.full_name;
+      closeLogin();
+      toast('Welcome back, '+currentUser.full_name+'!','ok');
+    } else {
+      showLoginError(r.d.error||'Login failed');
+    }
+  })
+  .catch(function(){ showLoginError('Cannot connect to server'); })
+  .finally(function(){ btn.textContent='Sign In →'; btn.disabled=false; });
+}
+
+function quickFill(){
+  document.getElementById('l-user').value='admin';
+  document.getElementById('l-pass').value='admin';
+  document.getElementById('l-user').focus();
+}
+
+function showLoginError(msg){
+  var el=document.getElementById('login-error');
+  el.textContent=msg; el.style.display='block';
+  // dont auto-hide errors
+}
+
+function logout(){
+  currentUser=null;
+  document.getElementById('nav-guest').style.display='flex';
+  document.getElementById('nav-user').style.display='none';
+  toast('Signed out successfully','ok');
+}
+
+/* ══════════════════
+   EMAIL PANEL
+══════════════════ */
+function openEmailPanel(){
+  if(!currentUser){ toast('Please sign in to access email features','err'); openLogin(); return; }
+  document.getElementById('email-modal').classList.add('open');
+  loadEmailSettings();
+}
+function closeEmailPanel(){ document.getElementById('email-modal').classList.remove('open'); }
+
+function loadEmailSettings(){
+  fetch('/api/email/settings').then(function(r){ return r.json(); }).then(function(d){
+    document.getElementById('e-host').value=d.smtp_host||'smtp.gmail.com';
+    document.getElementById('e-port').value=d.smtp_port||587;
+    document.getElementById('e-user').value=d.smtp_user||'';
+    document.getElementById('e-pass').value=d.smtp_pass||'';
+    document.getElementById('e-fname').value=d.from_name||'PlaceAI';
+  }).catch(function(){});
+}
+
+function saveEmailSettings(){
+  var payload={smtp_host:gv('e-host'),smtp_port:gv('e-port'),smtp_user:gv('e-user'),smtp_pass:gv('e-pass'),from_name:gv('e-fname')};
+  fetch('/api/email/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+  .then(function(r){ return r.json(); }).then(function(d){ toast(d.message||'Saved','ok'); })
+  .catch(function(){ toast('Save failed','err'); });
+}
+
+function testEmail(){
+  var to=gv('e-test').trim();
+  if(!to){ toast('Enter a test email address','err'); return; }
+  toast('Sending test email…','');
+  fetch('/api/email/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to_email:to})})
+  .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+  .then(function(r){ if(r.ok) toast(r.d.message,'ok'); else toast(r.d.error,'err'); })
+  .catch(function(){ toast('Test failed','err'); });
+}
+
+function updateRecipients(){
+  var v=gv('e-recipients');
+  document.getElementById('custom-emails-wrap').style.display=(v==='custom'?'flex':'none');
+  updateRecipientCount();
+}
+
+function updateRecipientCount(){
+  var v=gv('e-recipients');
+  if(v==='custom'){ document.getElementById('email-preview-count').textContent=''; return; }
+  var statusMap={all:'',eligible:'eligible',placed:'placed'};
+  var status=statusMap[v]||'';
+  fetch('/api/students?status='+status).then(function(r){ return r.json(); }).then(function(d){
+    var withEmail=(d.students||[]).filter(function(s){ return s.email; });
+    document.getElementById('email-preview-count').textContent='Will send to '+withEmail.length+' students with email';
+  }).catch(function(){});
+}
+
+function sendCustomEmail(){
+  var recType=gv('e-recipients'), subject=gv('e-subject').trim(), message=gv('e-message').trim();
+  if(!subject){ toast('Subject is required','err'); return; }
+  if(!message){ toast('Message is required','err'); return; }
+  toast('Sending emails…','');
+  if(recType==='custom'){
+    var emails=gv('e-custom').split(',').map(function(e){ return e.trim(); }).filter(Boolean);
+    if(!emails.length){ toast('Enter at least one email address','err'); return; }
+    fetch('/api/email/send-custom',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to_emails:emails,subject:subject,message:message})})
+    .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+    .then(function(r){ if(r.ok) toast(r.d.message,'ok'); else toast(r.d.error,'err'); })
+    .catch(function(){ toast('Send failed','err'); });
+  } else {
+    var statusMap={all:'',eligible:'eligible',placed:'placed'};
+    fetch('/api/students?status='+(statusMap[recType]||'')).then(function(r){ return r.json(); }).then(function(d){
+      var emails=(d.students||[]).filter(function(s){ return s.email; }).map(function(s){ return s.email; });
+      if(!emails.length){ toast('No students with email addresses found','err'); return; }
+      fetch('/api/email/send-custom',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to_emails:emails,subject:subject,message:message})})
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+      .then(function(r){ if(r.ok) toast(r.d.message,'ok'); else toast(r.d.error,'err'); })
+      .catch(function(){ toast('Send failed','err'); });
+    });
+  }
+}
+
+function loadEmailLogs(){
+  fetch('/api/email/logs').then(function(r){ return r.json(); }).then(function(d){
+    var el=document.getElementById('email-logs-list'), logs=d.logs||[];
+    if(!logs.length){ el.innerHTML='<div class="empty-msg">No emails sent yet.</div>'; return; }
+    el.innerHTML='<div style="display:flex;flex-direction:column;gap:8px;">'+
+      logs.map(function(l){
+        var ok=l.status==='sent';
+        return '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border-radius:8px;border:1px solid var(--bdr);">'
+          +'<span style="font-size:14px;">'+(ok?'✅':'❌')+'</span>'
+          +'<div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+l.subject+'</div>'
+          +'<div style="font-size:11px;color:#6b7280;">'+l.to_email+' · '+l.sent_at+'</div></div>'
+          +'<span style="font-size:11px;font-weight:700;color:'+(ok?'#059669':'#dc2626')+';">'+l.status.toUpperCase().slice(0,4)+'</span>'
+          +'</div>';
+      }).join('')+'</div>';
+  }).catch(function(){ document.getElementById('email-logs-list').innerHTML='<div class="empty-msg">Failed to load logs.</div>'; });
+}
+
+function sendShortlistEmails(){
+  if(!currentUser){ toast('Please sign in to send emails','err'); openLogin(); return; }
+  if(!matchedStudentIds.length){ toast('No matched students to email','err'); return; }
+  var company=gv('c-name')||'the company', role=gv('c-role')||'';
+  fetch('/api/email/send-shortlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({student_ids:matchedStudentIds,company_name:company,role:role})})
+  .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+  .then(function(r){ if(r.ok) toast(r.d.message,'ok'); else toast(r.d.error,'err'); })
+  .catch(function(){ toast('Email send failed — check email settings','err'); });
+}
+
+/* ══════════════════
+   REGISTER STUDENT
+══════════════════ */
+function registerStudent(){
+  var name=gv('f-name').trim(), roll=gv('f-roll').trim(), dept=gv('f-dept'), cgpa=gv('f-cgpa');
+  if(!name){ toast('Enter student name','err'); tab('p'); return; }
+  if(!roll){ toast('Enter roll number','err'); tab('p'); return; }
+  if(!dept){ toast('Select department','err'); tab('a'); return; }
+  if(!cgpa||parseFloat(cgpa)<=0){ toast('Enter valid CGPA','err'); tab('a'); return; }
+  var btn=document.getElementById('reg-btn');
+  btn.textContent='⏳ Processing…'; btn.disabled=true;
+  var payload={
+    name:name, roll_number:roll, email:gv('f-email'), phone:gv('f-phone'),
+    college:gv('f-college'), batch:gv('f-batch'), department:dept,
+    cgpa:parseFloat(cgpa), tenth_percent:gf('f-tenth'), twelfth_percent:gf('f-twelfth'),
+    backlogs:gi('f-backlogs'), internships:gi('f-internships'),
+    certifications:gi('f-certs'), projects:gi('f-projects'),
+    achievements:gv('f-achieve'), skills:getOn('sk-student').join(', '),
+    communication:gi('f-comm')||3, problem_solving:gi('f-ps')||3,
+    status:gv('f-status'), preferred_role:gv('f-role')
+  };
+  fetch('/api/students',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+  .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+  .then(function(r){
+    if(r.ok){
+      toast(name+' registered! AI Score: '+r.d.ai_score+'%','ok');
+      reloadAll();
+      // auto-send welcome email if email provided
+      if(gv('f-email') && currentUser){
+        fetch('/api/students?search='+encodeURIComponent(roll)).then(function(res){ return res.json(); }).then(function(data){
+          var stu=(data.students||[])[0];
+          if(stu && stu.id){
+            fetch('/api/email/send-welcome',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({student_id:stu.id})})
+            .then(function(){ toast('Welcome email sent to '+gv('f-email'),'ok'); }).catch(function(){});
+          }
+        });
+      }
+    } else { toast(r.d.error||'Registration failed','err'); }
+  })
+  .catch(function(){ toast('Cannot reach server — run: python app.py','err'); })
+  .finally(function(){ btn.textContent='🚀 Register & Compute AI Score'; btn.disabled=false; });
+}
+
+/* ══════════════════
+   STUDENTS TABLE
+══════════════════ */
+function loadStudents(){
+  fetch('/api/students?dept='+encodeURIComponent(gv('fl-dept'))+'&status='+encodeURIComponent(gv('fl-status'))+'&batch='+encodeURIComponent(gv('fl-batch'))+'&search='+encodeURIComponent(gv('fl-search')))
+  .then(function(r){ return r.json(); }).then(function(d){ renderTable(d.students||[]); }).catch(function(){ renderTable([]); });
+}
+
+function renderTable(rows){
+  var tb=document.getElementById('tbl-body');
+  if(!rows.length){ tb.innerHTML='<tr><td colspan="9" class="tbl-empty">No students found. Register students using the form above.</td></tr>'; return; }
+  var h='';
+  for(var i=0;i<rows.length;i++){
+    var s=rows[i], sc=s.ai_score||0;
+    var cc=sc>=80?'#10b981':sc>=60?'#2563eb':'#f97316';
+    var sb=s.status==='placed'?'tg-green':s.status==='eligible'?'tg-blue':'tg-red';
+    var sk=(s.skills||'').split(',').slice(0,3).filter(function(x){ return x.trim(); }).map(function(x){ return '<span class="tag tg-gray">'+x.trim()+'</span>'; }).join('');
+    h+='<tr>'
+      +'<td><b class="rank-num">#'+(i+1)+'</b></td>'
+      +'<td><div class="sc"><div class="av" style="background:'+COLORS[i%COLORS.length]+'">'+ini(s.name)+'</div><div><div class="sn">'+s.name+'</div><div class="sd">'+(s.college||'Campus')+' · '+(s.batch||'—')+'</div></div></div></td>'
+      +'<td class="gray">'+s.roll_number+'</td>'
+      +'<td class="gray">'+(s.department||'—')+'</td>'
+      +'<td><b>'+(s.cgpa||'—')+'</b></td>'
+      +'<td><div class="sk-row">'+(sk||'<span class="gray">—</span>')+'</div></td>'
+      +'<td><div class="score-wrap"><div class="score-bg"><div class="score-bar" style="width:'+sc+'%;background:'+cc+'"></div></div><b style="color:'+cc+';font-size:13px;min-width:38px;text-align:right;">'+sc+'%</b></div></td>'
+      +'<td><span class="tag '+sb+'">'+s.status+'</span></td>'
+      +'<td><button class="abtn view" onclick="viewStudent('+s.id+')">👁 View</button>'
+      +(s.email?'<button class="abtn email" onclick="sendWelcomeEmail('+s.id+')" title="Send welcome email" style="margin-left:4px;">📧</button>':'')
+      +'<button class="abtn del" onclick="delStudent('+s.id+',\''+s.name.replace(/\'/g,'\\\'')+'\')" style="margin-left:4px;">🗑</button></td>'
+      +'</tr>';
+  }
+  tb.innerHTML=h;
+}
+
+function sendWelcomeEmail(id){
+  if(!currentUser){ toast('Please sign in to send emails','err'); openLogin(); return; }
+  fetch('/api/email/send-welcome',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({student_id:id})})
+  .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+  .then(function(r){ if(r.ok) toast(r.d.message,'ok'); else toast(r.d.error,'err'); })
+  .catch(function(){ toast('Email failed — check email settings','err'); });
+}
+
+/* ══════════════════
+   STATS
+══════════════════ */
+function loadStats(){
+  fetch('/api/stats').then(function(r){ return r.json(); }).then(function(d){
+    document.getElementById('kpi-s').textContent=d.total_students||0;
+    document.getElementById('kpi-p').textContent=d.placed||0;
+    document.getElementById('kpi-a').textContent=d.avg_score?(d.avg_score+'%'):'—';
+    document.getElementById('kpi-c').textContent=d.total_companies||0;
+    if(d.avg_score){ document.getElementById('chip-pct').innerHTML=Math.round(d.avg_score)+'<span>%</span>'; document.getElementById('chip-fill').style.width=d.avg_score+'%'; }
+  }).catch(function(){});
+}
+
+/* ══════════════════
+   ANALYTICS
+══════════════════ */
+function loadAnalytics(){
+  fetch('/api/analytics').then(function(r){ return r.json(); }).then(function(data){
+    var depts=data.by_department||[], skills=data.top_skills||[];
+    var bc=['#2563eb','#10b981','#f97316','#8b5cf6','#ef4444','#0891b2','#d97706','#0ea5e9'];
+    var dc=document.getElementById('dept-chart');
+    if(depts.length){
+      dc.innerHTML=depts.map(function(dt,i){
+        return '<div class="drow">'
+          +'<div class="dlbl" title="'+dt.name+'">'+dt.name.split(' ')[0]+'</div>'
+          +'<div class="dbar-bg"><div class="dbar" style="width:'+dt.avg_score+'%;background:'+bc[i%bc.length]+'"></div></div>'
+          +'<div class="dval">'+dt.avg_score+'%</div>'
+          +'<div class="dcnt">('+dt.count+')</div>'
+          +'</div>';
+      }).join('');
+      if(depts[0]){ document.getElementById('chip-cgpa').textContent=depts[0].avg_score+'%'; document.getElementById('chip-dept-name').textContent=depts[0].name.split(' ')[0]+' — Top Dept'; }
+    } else { dc.innerHTML='<div class="empty-msg">Add students to see analytics.</div>'; }
+    var sc=document.getElementById('skill-chart');
+    if(skills.length){
+      sc.innerHTML=skills.map(function(s){ return '<div class="srow"><span class="slbl">'+s.skill+'</span><span class="tag tg-blue">'+s.count+' students</span></div>'; }).join('');
+    } else { sc.innerHTML='<div class="empty-msg">Add students to see skill data.</div>'; }
+  }).catch(function(){});
+}
+
+/* ══════════════════
+   COMPANIES
+══════════════════ */
+function loadCompanies(){
+  fetch('/api/companies').then(function(r){ return r.json(); }).then(function(data){
+    var el=document.getElementById('co-list'), cos=data.companies||[];
+    if(!cos.length){ el.innerHTML='<div class="empty-msg">No companies registered yet.</div>'; return; }
+    el.innerHTML='<div class="co-row">'+cos.map(function(c){ return '<div class="co-chip"><div class="co-n">'+c.name+'</div><div class="co-m">'+(c.role||'—')+' · '+(c.ctc?(c.ctc+' LPA'):'—')+'</div><div class="co-cgpa">Min CGPA: '+(c.min_cgpa||'—')+'</div></div>'; }).join('')+'</div>';
+  }).catch(function(){});
+}
+
+function addCompany(){
+  var name=gv('c-name').trim(), role=gv('c-role').trim();
+  if(!name){ toast('Company name required','err'); return; }
+  if(!role){ toast('Job role required','err'); return; }
+  fetch('/api/companies',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,industry:gv('c-ind'),role:role,ctc:gf('c-ctc'),min_cgpa:gf('c-cgpa')||6.0,eligible_dept:gv('c-dept'),required_skills:getOn('sk-co').join(', ')})})
+  .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+  .then(function(r){ if(r.ok){ toast('"'+name+'" registered!','ok'); loadCompanies(); loadStats(); } else toast(r.d.error||'Error','err'); })
+  .catch(function(){ toast('Server error','err'); });
+}
+
+function findMatch(){
+  var minCgpa=gf('c-cgpa')||0, dept=gv('c-dept'), skills=getOn('sk-co');
+  fetch('/api/match?min_cgpa='+minCgpa+'&dept='+encodeURIComponent(dept)+'&skills='+encodeURIComponent(skills.join(',')))
+  .then(function(r){ return r.json(); }).then(function(data){
+    var wrap=document.getElementById('match-wrap'), grid=document.getElementById('match-grid');
+    var rows=data.students||[];
+    matchedStudentIds=rows.map(function(s){ return s.id; });
+    wrap.style.display='block';
+    if(!rows.length){ grid.innerHTML='<div class="empty-msg">No matches. Try lowering CGPA requirement.</div>'; wrap.scrollIntoView({behavior:'smooth'}); return; }
+    grid.innerHTML=rows.map(function(s,i){
+      var ms=s.match_score||s.ai_score||0;
+      var skh=(s.skills||'').split(',').slice(0,3).filter(function(x){ return x.trim(); }).map(function(x){ return '<span class="tag tg-blue">'+x.trim()+'</span>'; }).join('');
+      return '<div class="mc"><div class="mc-av" style="background:'+COLORS[i%COLORS.length]+'">'+ini(s.name)+'</div>'
+        +'<div class="mc-info"><div class="mc-n">'+s.name+'</div><div class="mc-m">'+(s.department||'—')+' · CGPA '+(s.cgpa||'—')+'</div>'
+        +'<div class="sk-row" style="margin:5px 0;">'+skh+'</div>'
+        +'<div class="mc-score">'+ms+'%</div><div style="font-size:11px;color:#6b7280;">Match Score</div></div></div>';
+    }).join('');
+    wrap.scrollIntoView({behavior:'smooth'});
+    toast('Found '+rows.length+' matching student(s)!','ok');
+    updateHeroCard(gv('c-name')||'Company', rows);
+  }).catch(function(){ toast('Server error','err'); });
+}
+
+/* ══════════════════
+   TOP STUDENTS
+══════════════════ */
+function showTop(){
+  fetch('/api/top-students?limit=6').then(function(r){ return r.json(); }).then(function(data){
+    var sec=document.getElementById('top-sec'), grid=document.getElementById('top-grid');
+    var rows=data.students||[];
+    sec.style.display='block';
+    if(!rows.length){ grid.innerHTML='<div class="empty-msg">No students yet. Register students first.</div>'; sec.scrollIntoView({behavior:'smooth'}); return; }
+    var medals=['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣'];
+    grid.innerHTML=rows.map(function(s,i){
+      var skh=(s.skills||'').split(',').slice(0,4).filter(function(x){ return x.trim(); }).map(function(x){ return '<span class="tag tg-blue">'+x.trim()+'</span>'; }).join('');
+      return '<div class="tc '+(i===0?'tc-gold':'')+'">'
+        +'<div class="tc-rank '+(i===0?'tc-gold-lbl':'')+'">'+medals[i]+' Rank #'+(i+1)+'</div>'
+        +'<div class="tc-av" style="background:'+COLORS[i%COLORS.length]+'">'+ini(s.name)+'</div>'
+        +'<div class="tc-name">'+s.name+'</div>'
+        +'<div class="tc-dept">'+(s.department||'—')+' · Roll '+(s.roll_number||'—')+'</div>'
+        +'<div class="sk-row" style="flex-wrap:wrap;gap:4px;margin-bottom:10px;">'+skh+'</div>'
+        +'<div class="tc-score">'+(s.ai_score||0)+'</div>'
+        +'<div style="font-size:11px;color:#6b7280;">AI Score</div>'
+        +'</div>';
+    }).join('');
+    updateHeroCard('Top Students', rows);
+    sec.scrollIntoView({behavior:'smooth'});
+    toast('Top '+rows.length+' students loaded!','ok');
+  }).catch(function(){ toast('Cannot reach server — run: python app.py','err'); });
+}
+
+function updateHeroCard(company, rows){
+  document.getElementById('rank-company').textContent='TOP CANDIDATES — '+company.toUpperCase();
+  var labels=['Best Fit','Excellent','Good','Strong'];
+  document.getElementById('rank-list').innerHTML=rows.slice(0,4).map(function(s,i){
+    var sc=s.match_score||s.ai_score||0;
+    var lc=sc>=90?'label-green':sc>=75?'label-blue':'label-orange';
+    return '<div class="rank-row"><div class="rr-num">0'+(i+1)+'</div>'
+      +'<div class="rr-av" style="background:'+COLORS[i]+'">'+ini(s.name)+'</div>'
+      +'<div class="rr-info"><div class="rr-name">'+s.name+'</div><div class="rr-meta">'+(s.department||'—')+' · '+(s.batch||'2024')+' · Roll '+(s.roll_number||'—')+'</div></div>'
+      +'<div class="rr-right"><div class="rr-score">'+sc+'</div><div class="rr-lbl '+lc+'">✓ '+(labels[i]||'Good')+'</div></div></div>';
+  }).join('');
+}
+
+function runAI(){ toast('AI Match Engine running… 🤖',''); setTimeout(showTop, 800); }
+
+/* ══════════════════
+   VIEW STUDENT
+══════════════════ */
+function viewStudent(id){
+  fetch('/api/students/'+id).then(function(r){ return r.json(); }).then(function(s){
+    var skh=(s.skills||'').split(',').filter(function(x){ return x.trim(); }).map(function(x){ return '<span class="tag tg-blue">'+x.trim()+'</span>'; }).join('');
+    var sb=s.status==='placed'?'tg-green':s.status==='eligible'?'tg-blue':'tg-red';
+    document.getElementById('student-modal-body').innerHTML=
+      '<div class="md-top">'
+        +'<div class="md-av" style="background:'+COLORS[0]+'">'+ini(s.name)+'</div>'
+        +'<div class="md-info"><div class="md-name">'+s.name+'</div><div class="md-sub">'+(s.department||'—')+' · '+(s.roll_number||'—')+'</div><div class="md-sub">'+(s.college||'')+(s.batch?' · Batch '+s.batch:'')+'</div></div>'
+        +'<div style="text-align:right"><div class="md-score">'+(s.ai_score||0)+'</div><div style="font-size:11px;color:#6b7280;">AI Score</div></div>'
+      +'</div>'
+      +'<div class="info-g">'
+        +ib('CGPA',s.cgpa||'—')+ib('10th / 12th',(s.tenth_percent||0)+'% / '+(s.twelfth_percent||0)+'%')
+        +ib('Internships',s.internships||0)+ib('Projects',s.projects||0)
+        +ib('Certifications',s.certifications||0)+ib('Backlogs',s.backlogs||0,(s.backlogs||0)>0?'color:#ef4444':'color:#10b981')
+        +ib('Communication',(s.communication||3)+'/5')+ib('Problem Solving',(s.problem_solving||3)+'/5')
+      +'</div>'
+      +(s.email?'<div style="background:#eff6ff;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px;color:#1d4ed8;">📧 '+s.email+(s.phone?' · 📞 '+s.phone:'')+'</div>':'')
+      +'<div style="margin-bottom:14px;"><div class="ib-lbl">Skills</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">'+(skh||'<span style="color:#6b7280">No skills listed</span>')+'</div></div>'
+      +(s.achievements?'<div style="background:#f9fafb;padding:12px;border-radius:8px;margin-bottom:14px;"><div class="ib-lbl">Achievements</div><div style="font-size:13px;margin-top:4px;">'+s.achievements+'</div></div>':'')
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">'
+        +'<span class="tag '+sb+'" style="font-size:13px;padding:5px 14px;">'+s.status+'</span>'
+        +(s.preferred_role?'<span class="tag tg-gray" style="font-size:13px;padding:5px 14px;">'+s.preferred_role+'</span>':'')
+      +'</div>'
+      +(s.email && currentUser?'<button class="btn-sec sm" onclick="sendWelcomeEmail('+s.id+')">📧 Send Welcome Email</button>':'');
+    document.getElementById('student-modal').classList.add('open');
+  }).catch(function(){ toast('Could not load student details','err'); });
+}
+
+function ib(l,v,st){ return '<div class="ib"><div class="ib-lbl">'+l+'</div><div class="ib-val"'+(st?' style="'+st+'"':'')+'>'+v+'</div></div>'; }
+
+function delStudent(id,name){
+  if(!confirm('Delete "'+name+'"? This cannot be undone.')) return;
+  fetch('/api/students/'+id,{method:'DELETE'}).then(function(){ toast(name+' deleted','ok'); reloadAll(); }).catch(function(){ toast('Delete failed','err'); });
+}
+
+function closeStudentModal(){ document.getElementById('student-modal').classList.remove('open'); }
+
+/* NAV ACTIVE */
+document.querySelectorAll('.nl').forEach(function(a){
+  a.addEventListener('click',function(){
+    document.querySelectorAll('.nl').forEach(function(l){ l.classList.remove('active'); });
+    a.classList.add('active');
+  });
+});
+
+/* BOOT */
+function reloadAll(){ loadStudents(); loadStats(); loadAnalytics(); loadCompanies(); }
+window.addEventListener('DOMContentLoaded', reloadAll);
+</script>
+</body>
+</html>
